@@ -938,26 +938,29 @@
     showToast(`🎉 Happy Birthday, ${profile.name} — our favorite Road Roller! 🚜🤣`);
   });
 
-  // Wishes form
-  $('wish-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const author = $('wish-author').value.trim();
-    const message = $('wish-message').value.trim();
-    const emoji = $('wish-emoji').value;
-    if (!author || !message) return;
+  // Wishes form (if present)
+  const wishForm = $('wish-form');
+  if (wishForm) {
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = $('wish-author').value.trim();
+      const message = $('wish-message').value.trim();
+      const emoji = $('wish-emoji').value;
+      if (!author || !message) return;
 
-    wishes.unshift({
-      id: `w-${Date.now()}`,
-      author,
-      emoji,
-      message
+      wishes.unshift({
+        id: `w-${Date.now()}`,
+        author,
+        emoji,
+        message
+      });
+      saveJSON(STORAGE_KEYS.WISHES, wishes);
+      renderWishes();
+      wishForm.reset();
+      launchConfetti(70);
+      showToast('Wish pinned to the board! 💖');
     });
-    saveJSON(STORAGE_KEYS.WISHES, wishes);
-    renderWishes();
-    $('wish-form').reset();
-    launchConfetti(70);
-    showToast('Wish pinned to the board! 💖');
-  });
+  }
 
   // Lightbox controls
   $('lightbox-close').addEventListener('click', closeLightbox);
