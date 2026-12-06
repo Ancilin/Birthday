@@ -6,7 +6,7 @@
      ================================ */
   const STORAGE_KEYS = {
     PROFILE: 'bday_profile_kavya_v1',
-    WISHES: 'bday_wishes_kavya_v1',
+    WISHES: 'bday_wishes_kaviya_v2',
     HIDDEN_STARTERS: 'bday_hidden_starters_v1'
   };
 
@@ -18,6 +18,26 @@
     letterSign: 'Keep rolling, Road Roller! ✨🚜'
   };
 
+  const KU_KAVIYA_TAMIL_SONG = `என்னோடு நீ இருந்தால்
+உயிரோடு நான் இருப்பேன்
+என்னோடு நீ இருந்தால்
+உயிரோடு நான் இருப்பேன்
+என்னோடு நீ இருந்தால்
+உயிரோடு நான் இருப்பேன் (இருப்பேன்)
+என்னோடு நீ இருந்தால் (நீ இருந்தால்)
+உயிரோடு நான் இருப்பேன் (இருப்பேன்)
+என்னோடு நீ இருந்தால்
+உயிரோடு நான் இருப்பேன்`;
+
+  const KIRI_TAMIL_SONG = `நட்புக்கு வயதில்லை
+என்று ஒரு ஞானி
+சொன்னானே ஓ
+சொன்னானே
+மெய்யான நட்புகிங்கே
+பிரிவில்லை என்றும்
+சொன்னானே ஓ
+சொன்னானே`;
+
   const JIL_TAMIL_SONG = `என் ஃபிரண்ட போல
 யாரு மச்சான் அவன் ட்ரெண்ட
 எல்லாம் மாத்தி வச்சான்
@@ -28,6 +48,18 @@
 பொங்க வச்சான்`;
 
   const DEFAULT_WISHES = [
+    {
+      id: 'w-ku-kaviya',
+      author: 'Ku Kaviya',
+      emoji: '🎉',
+      message: KU_KAVIYA_TAMIL_SONG
+    },
+    {
+      id: 'w-kiri',
+      author: 'Kiri',
+      emoji: '🥂',
+      message: KIRI_TAMIL_SONG
+    },
     {
       id: 'w-jil',
       author: 'Jil',
