@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kaviya (Road Roller)! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gift-locked">
+  <!-- Fullscreen Interactive Gift Box Intro (Pure CSS Craft, No Emoji) -->
+  <div class="gift-intro" id="gift-intro" role="dialog" aria-modal="true" aria-label="Birthday gift surprise">
+    <div class="gift-bg-glow" aria-hidden="true"></div>
+    <div class="gift-sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="gift-stage">
+      <p class="gift-eyebrow">A Special Birthday Surprise</p>
+      <h2 class="gift-title">For <span id="gift-friend-name">Kaviya</span></h2>
+
+      <button class="gift-box" id="gift-box-btn" type="button" aria-label="Open birthday gift box">
+        <span class="gift-light-burst" aria-hidden="true"></span>
+
+        <!-- Sculpted Lid & Bow -->
+        <span class="gift-lid" aria-hidden="true">
+          <span class="gift-bow">
+            <span class="bow-loop bow-left"></span>
+            <span class="bow-loop bow-right"></span>
+            <span class="bow-tail tail-left"></span>
+            <span class="bow-tail tail-right"></span>
+            <span class="bow-knot"></span>
+          </span>
+          <span class="lid-ribbon"></span>
+        </span>
+
+        <!-- Gift Box Body -->
+        <span class="gift-body" aria-hidden="true">
+          <span class="body-ribbon-v"></span>
+          <span class="body-ribbon-h"></span>
+          <span class="gift-tag">OPEN ME</span>
+        </span>
+
+        <span class="gift-shadow" aria-hidden="true"></span>
+      </button>
+
+      <p class="gift-hint" id="gift-hint">Tap the gift box to open your surprise</p>
+    </div>
+  </div>
+
+  <!-- Ambient Confetti & Sparkle Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-sparkle">✦</span>
+      <span id="nav-title">Kaviya's Birthday</span>
+    </div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#memories">Memories</a>
+      <a href="#letter">Letter</a>
+      <a href="#cake">Make a Wish</a>
+      <a href="#wishes">Wishes</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="music-toggle" title="Play Happy Birthday Melody" aria-label="Toggle birthday music">
+        <span class="music-disc" id="music-disc">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-aurora" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Floating Balloons -->
+    <div class="balloons-layer" aria-hidden="true">
+      <div class="balloon b-1"></div>
+      <div class="balloon b-2"></div>
+      <div class="balloon b-3"></div>
+      <div class="balloon b-4"></div>
+      <div class="balloon b-5"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        <span id="hero-date-text">Warning: Birthday Queen Rolling Through! 🚧✨</span>
+      </div>
+
+      <h1 class="hero-title reveal-up delay-1">
+        <span class="title-script">Happy Birthday,</span>
+        <span class="title-name" id="friend-name-display">Kaviya</span>
+      </h1>
+
+      <div class="nickname-pill reveal-up delay-1">
+        <span class="roller-icon">🚜</span>
+        <span><strong>"Road Roller"</strong> 🤣🤣🤣</span>
+      </div>
+
+      <p class="hero-subtitle reveal-up delay-2" id="hero-subtitle-display">
+        Unstoppable energy, loud laughs, and flattening every boring moment in her path — here is to another epic year of our one and only Road Roller!
+      </p>
+
+      <div class="hero-cta reveal-up delay-3">
+        <button class="btn btn-primary btn-lg" id="celebrate-btn">
+          <span>Celebrate!</span>
+          <span class="btn-emoji">🎉</span>
+        </button>
+      </div>
+
+      <div class="hero-scroll-hint reveal-up delay-4">
+        <span>Scroll to explore memories</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Moving Photo Gallery Section -->
+  <section class="section memories-section" id="memories">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-eyebrow">Captured Moments</span>
+        <h2 class="section-title">Our Favorite Memories</h2>
+        <p class="section-desc">
+          Watch our favorite snapshots glide by, hover to pause, or click any photo to zoom in.
+        </p>
+
+        <div class="gallery-toolbar">
+          <div class="view-toggle" role="tablist" aria-label="Gallery view mode">
+            <button class="toggle-btn active" id="view-reel-btn" role="tab" aria-selected="true">
+              ✦ Moving Reel
+            </button>
+            <button class="toggle-btn" id="view-grid-btn" role="tab" aria-selected="false">
+              ⊞ 3D Memory Wall
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 1: Smooth Auto-Moving Polaroid Reel -->
+    <div class="marquee-wrapper" id="marquee-view">
+      <div class="marquee-track" id="marquee-track-1"></div>
+      <div class="marquee-track marquee-reverse" id="marquee-track-2"></div>
+    </div>
+
+    <!-- Mode 2: Interactive 3D Tilt Grid -->
+    <div class="container hidden" id="grid-view">
+      <div class="photo-grid" id="photo-grid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Birthday Letter Section -->
+  <section class="section letter-section" id="letter">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-eyebrow">A Note From the Heart</span>
+        <h2 class="section-title">Open Your Birthday Letter</h2>
+        <p class="section-desc">Click the wax-sealed envelope below to reveal your personal message.</p>
+      </div>
+
+      <div class="envelope-stage reveal-on-scroll">
+        <div class="envelope" id="birthday-envelope" role="button" tabindex="0" aria-label="Open birthday letter envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-paper" id="letter-paper">
+            <div class="letter-inner">
+              <div class="letter-date" id="letter-greeting">Dearest Kaviya (Road Roller 🤣),</div>
+              <p class="letter-body" id="letter-body-display">
+                Happy Birthday, Kaviya! We may tease you as our favorite "Road Roller" 🤣🤣, but honestly, nobody brings as much unstoppable energy, warmth, and non-stop laughter into our lives as you do. Keep rolling through every goal, flattening every obstacle, and shining brighter than ever. So lucky to have you as a friend!
+              </p>
+              <div class="letter-sign" id="letter-sign-display">Keep rolling, Road Roller! ✨🚜</div>
+            </div>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">❤</div>
+        </div>
+        <p class="envelope-hint" id="envelope-hint">Tap the envelope to open</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Birthday Cake Section -->
+  <section class="section cake-section" id="cake">
+    <div class="container">
+      <div class="section-header reveal-on-scroll light-text">
+        <span class="section-eyebrow gold-eyebrow">Make a Wish</span>
+        <h2 class="section-title">Blow Out the Candles</h2>
+        <p class="section-desc">
+          Close your eyes, make a birthday wish, and tap each flame — or blow them all out together!
+        </p>
+      </div>
+
+      <div class="cake-stage reveal-on-scroll">
+        <div class="cake-wrapper" id="cake-wrapper">
+          <div class="candles-row" id="candles-row">
+            <button class="candle" data-candle="0" aria-label="Blow out candle 1">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="candle-body stripe-1"></span>
+            </button>
+            <button class="candle" data-candle="1" aria-label="Blow out candle 2">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="candle-body stripe-2"></span>
+            </button>
+            <button class="candle" data-candle="2" aria-label="Blow out candle 3">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="candle-body stripe-3"></span>
+            </button>
+            <button class="candle" data-candle="3" aria-label="Blow out candle 4">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="candle-body stripe-1"></span>
+            </button>
+            <button class="candle" data-candle="4" aria-label="Blow out candle 5">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="candle-body stripe-2"></span>
+            </button>
+          </div>
+
+          <div class="cake-tier tier-top">
+            <div class="frosting-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="sprinkles"></div>
+          </div>
+          <div class="cake-tier tier-bottom">
+            <div class="frosting-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-ribbon"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="wish-reveal hidden" id="wish-reveal">
+          <h3>✨ Your Wish Is On Its Way, Kaviya! ✨</h3>
+          <p>May this year be your happiest, brightest, and most unstoppable one yet, Road Roller! 🚜🎂</p>
+        </div>
+
+        <div class="cake-controls">
+          <button class="btn btn-primary" id="blow-all-btn">Blow Out All Candles 🌬️</button>
+          <button class="btn btn-glass hidden" id="relight-btn">Relight Candles 🔥</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Birthday Wishes Wall -->
+  <section class="section wishes-section" id="wishes">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-eyebrow">Love & Cheers</span>
+        <h2 class="section-title">Birthday Wishes Wall</h2>
+        <p class="section-desc">Leave a sweet birthday note to pin onto the celebration board.</p>
+      </div>
+
+      <form class="wish-form reveal-on-scroll" id="wish-form">
+        <div class="wish-form-row">
+          <input type="text" id="wish-author" placeholder="Your name" required maxlength="40" />
+          <select id="wish-emoji" aria-label="Pick an emoji">
+            <option value="🎂">🎂 Cake</option>
+            <option value="🎉">🎉 Party</option>
+            <option value="💖">💖 Love</option>
+            <option value="✨">✨ Sparkle</option>
+            <option value="🥂">🥂 Cheers</option>
+            <option value="🌟">🌟 Star</option>
+          </select>
+        </div>
+        <textarea id="wish-message" rows="2" placeholder="Write a birthday wish..." required maxlength="240"></textarea>
+        <button type="submit" class="btn btn-dark">Pin Wish to Board ✦</button>
+      </form>
+
+      <div class="wishes-grid" id="wishes-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Made with 💖 for <span id="footer-name">Kaviya</span> (Our Favorite Road Roller 🚜🤣)</p>
+    </div>
+  </footer>
+
+  <!-- Photo Upload Modal -->
+  <div class="modal-backdrop hidden" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="upload-modal-title">Add Birthday Photos 📸</h3>
+        <button class="modal-close" data-close-modal="upload-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dropzone" id="photo-dropzone">
+          <input type="file" id="photo-file-input" accept="image/*" multiple hidden />
+          <div class="dropzone-icon">🖼️</div>
+          <p class="dropzone-title">Drag & drop photos here</p>
+          <p class="dropzone-sub">or click to browse from your computer / phone (JPG, PNG, WebP)</p>
+          <button type="button" class="btn btn-dark btn-sm" id="browse-photos-btn">Choose Photos</button>
+        </div>
+
+        <div class="pending-uploads hidden" id="pending-uploads">
+          <div class="pending-header">
+            <span id="pending-count">0 photos selected</span>
+            <button type="button" class="text-btn" id="clear-pending-btn">Clear</button>
+          </div>
+          <div class="pending-list" id="pending-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="upload-modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="save-photos-btn" disabled>Add to Gallery ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal-backdrop hidden" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="customize-modal-title">Customize Birthday Page ✎</h3>
+        <button class="modal-close" data-close-modal="customize-modal" aria-label="Close">&times;</button>
+      </div>
+      <form class="modal-body customize-form" id="customize-form">
+        <label>
+          <span>Friend's Name</span>
+          <input type="text" id="input-friend-name" placeholder="e.g. Sarah" maxlength="40" />
+        </label>
+        <label>
+          <span>Birthday Date / Tagline</span>
+          <input type="text" id="input-hero-date" placeholder="e.g. December 5 • Turning 25!" maxlength="60" />
+        </label>
+        <label>
+          <span>Hero Subtitle</span>
+          <textarea id="input-hero-subtitle" rows="2" maxlength="200"></textarea>
+        </label>
+        <label>
+          <span>Birthday Letter Message</span>
+          <textarea id="input-letter-body" rows="4" maxlength="600"></textarea>
+        </label>
+        <label>
+          <span>Letter Sign-off</span>
+          <input type="text" id="input-letter-sign" placeholder="e.g. With love, Your Bestie ✨" maxlength="60" />
+        </label>
+        <div class="modal-footer no-pad-x">
+          <button type="button" class="btn btn-outline" id="reset-demo-btn">Reset Defaults</button>
+          <button type="submit" class="btn btn-primary">Save Changes ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <p id="lightbox-caption"></p>
+        <span id="lightbox-date"></span>
+      </div>
+    </div>
+    <button class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
